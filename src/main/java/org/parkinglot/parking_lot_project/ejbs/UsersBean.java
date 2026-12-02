@@ -64,4 +64,26 @@ public class UsersBean {
             entityManager.persist(userGroup);
         }
     }
+    public Collection<String> findUsernamesByUserIds(Collection<Long> userIds) {
+        List<String> usernames = entityManager
+                .createQuery("SELECT u.username FROM User u WHERE u.id IN :userIds", String.class)
+                .setParameter("userIds", userIds)
+                .getResultList();
+        return usernames;
+    }
+    public UserDto findById(Long userId) {
+        User user = entityManager.find(User.class, userId);
+        return new UserDto(user.getId(), user.getUsername(), user.getEmail());
+    }
+
+    public void updateUser(Long userId, String username, String email, String password) {
+        LOG.info("updateUser");
+        User user = entityManager.find(User.class, userId);
+        user.setUsername(username);
+        user.setEmail(email);
+
+        if (password != null && !password.isEmpty()) {
+            user.setPassword(passwordBean.convertToSha256(password));
+        }
+    }
 }

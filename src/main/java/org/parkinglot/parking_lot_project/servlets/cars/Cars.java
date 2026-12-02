@@ -1,4 +1,4 @@
-package org.parkinglot.parking_lot_project.servlets;
+package org.parkinglot.parking_lot_project.servlets.cars;
 
 import jakarta.annotation.security.DeclareRoles;
 import jakarta.inject.Inject;
@@ -32,7 +32,7 @@ public class Cars extends HttpServlet {
         request.setAttribute("cars", cars);
         request.setAttribute("numberOfFreeParkingSpots", 10 - cars.size());
 
-        request.getRequestDispatcher("/WEB-INF/pages/cars.jsp").forward(request, response);
+        request.getRequestDispatcher("/WEB-INF/pages/cars/cars.jsp").forward(request, response);
     }
 
     @Override

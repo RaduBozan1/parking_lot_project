@@ -1,6 +1,8 @@
 package org.parkinglot.parking_lot_project.entities;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Size;
 import java.util.Collection;
 
 @Entity
@@ -11,14 +13,20 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Size(min = 3, max = 100)
+    @Column(unique = true, nullable = false, length = 100)
     private String username;
+
+    @Email
+    @Column(unique = true, nullable = false, length = 100)
     private String email;
+
+    @Column(nullable = false)
     private String password;
 
     @OneToMany(mappedBy = "owner", cascade = CascadeType.ALL)
     private Collection<Car> cars;
 
-    // Constructors
     public User() {
     }
 

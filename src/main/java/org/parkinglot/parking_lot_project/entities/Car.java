@@ -1,6 +1,7 @@
 package org.parkinglot.parking_lot_project.entities;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Size;
 
 @Entity
 @Table(name = "cars")
@@ -10,15 +11,20 @@ public class Car {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "license_plate")
+    @Size(min = 3, max = 100)
+    @Column(name = "license_plate", unique = true, nullable = false, length = 100)
     private String licensePlate;
 
-    @Column(name = "parking_spot")
+    @Size(min = 3, max = 100)
+    @Column(name = "parking_spot", unique = true, nullable = false, length = 100)
     private String parkingSpot;
 
     @ManyToOne
     @JoinColumn(name = "owner_id", nullable = false)
     private User owner;
+
+    @OneToOne(mappedBy = "car", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private CarPhoto photo;
 
     // Constructors
     public Car() {
@@ -55,5 +61,13 @@ public class Car {
 
     public void setOwner(User owner) {
         this.owner = owner;
+    }
+
+    public CarPhoto getPhoto() {
+        return photo;
+    }
+
+    public void setPhoto(CarPhoto photo) {
+        this.photo = photo;
     }
 }
