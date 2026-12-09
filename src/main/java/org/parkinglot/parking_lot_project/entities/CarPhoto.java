@@ -14,6 +14,7 @@ public class CarPhoto {
     private String fileType;
 
     @Lob
+    @Column(columnDefinition = "LONGBLOB")
     private byte[] fileContent;
 
     @OneToOne

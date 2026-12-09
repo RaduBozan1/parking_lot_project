@@ -11,11 +11,11 @@ public class Car {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Size(min = 3, max = 100)
+    @Size(min = 1, max = 100)
     @Column(name = "license_plate", unique = true, nullable = false, length = 100)
     private String licensePlate;
 
-    @Size(min = 3, max = 100)
+    @Size(min = 1, max = 100)
     @Column(name = "parking_spot", unique = true, nullable = false, length = 100)
     private String parkingSpot;
 
